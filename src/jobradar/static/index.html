@@ -69,6 +69,7 @@
 <div class="bar">
   <label>Score min <input id="min" type="number" value="50" style="width:60px"></label>
   <label>Statut <select id="status"><option value="">tous</option><option>new</option><option>interested</option><option>applied</option><option>rejected</option></select></label>
+  <label>Pays <select id="country"><option value="">tous</option></select></label>
   <label class="mobile-only">Trier par <select id="sortSel">
     <option value="score">Score</option><option value="llm_score">Note IA</option>
     <option value="status_updated_at">Modifié le</option><option value="title">Offre</option>
@@ -130,11 +131,27 @@ async function load(){
   const p = new URLSearchParams({min_score: $("min").value || 0, limit: 1000});
   if ($("status").value) p.set("status", $("status").value);
   jobs = await (await fetch("/jobs?" + p)).json();
+  fillCountries();
   render();
 }
 
+// Menu "Pays" : les pays présents dans la liste, du plus fréquent au moins fréquent
+function fillCountries(){
+  const sel = $("country"), keep = sel.value, counts = {};
+  for (const j of jobs) counts[j.country] = (counts[j.country] || 0) + 1;
+  sel.innerHTML = '<option value="">tous</option>';
+  for (const [c, n] of Object.entries(counts).sort((a, b) => b[1] - a[1])){
+    const o = document.createElement("option");
+    o.value = c; o.textContent = `${c} (${n})`;
+    sel.appendChild(o);
+  }
+  sel.value = counts[keep] ? keep : "";
+}
+
 function render(){
-  $("count").textContent = jobs.length + " offres";
+  const country = $("country").value;
+  const shown = country ? jobs.filter(j => j.country === country) : jobs;
+  $("count").textContent = shown.length + " offres";
   $("sortSel").value = sort.key;
   for (const th of document.querySelectorAll("th[data-key]")){
     const label = th.dataset.label ??= th.textContent;
@@ -142,7 +159,7 @@ function render(){
       ? ` <span class="arrow">${sort.dir === 1 ? "▲" : "▼"}</span>` : "");
   }
   $("rows").innerHTML = "";
-  for (const j of [...jobs].sort(compare)){
+  for (const j of [...shown].sort(compare)){
     const tr = document.createElement("tr");
     tr.innerHTML = `<td class="score">${(j.score ?? 0).toFixed(0)}</td>
       <td class="ia">${j.llm_score != null ? `<b>${j.llm_score.toFixed(0)}</b><br>` : ""}<button>${j.llm_score != null ? "Voir" : "Analyser"}</button></td>
@@ -259,7 +276,7 @@ $("sortSel").onchange = e => {
   render();
 };
 
-$("min").onchange = load; $("status").onchange = load; load();
+$("min").onchange = load; $("status").onchange = load; $("country").onchange = render; load();
 </script>
 </body>
 </html>

@@ -13,3 +13,4 @@ token.json
 data/*.db
 data/raw/
 
+*.patch

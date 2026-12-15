@@ -21,6 +21,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
 from jobradar import cv, llm_scoring
+from jobradar.geo import country_of
 from jobradar.db import init_db
 
 app = FastAPI(title="Job Radar")
@@ -89,6 +90,7 @@ def list_jobs(
     rows = [dict(r) for r in conn.execute(query, params).fetchall()]
     for r in rows:
         r.pop("cv_sent_html", None)  # gros HTML inutile dans la liste : seule cv_sent_at sert
+        r["country"] = country_of(r.get("location"))  # filtré côté tableau de bord
     return rows
 
 
