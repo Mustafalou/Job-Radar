@@ -47,6 +47,11 @@
           "en": "Client projects for two small Belgian businesses: professional websites with WordPress and Divi 5, from needs analysis to deployment and maintenance."
         },
         {
+          "id": "fl-server",
+          "fr": "Hébergement et exploitation du serveur de réservation en ligne d'un client (centre de sauna), en production depuis décembre 2026 : Linux Ubuntu, nginx, HTTPS, systemd, sauvegardes chiffrées hors serveur avec essai de restauration, suivi de la mémoire. Le logiciel est développé par l'équipe du client.",
+          "en": "Hosting and operations of a client's online booking server (sauna centre), in production since December 2026: Ubuntu Linux, nginx, HTTPS, systemd, encrypted off-site backups with restore tests, memory monitoring. The software itself is built by the client's team."
+        },
+        {
           "id": "fl-clients",
           "fr": "Travail en direct avec des clients non techniques : comprendre le besoin, proposer une structure, itérer sur les retours, livrer et assurer le suivi.",
           "en": "Work directly with non-technical clients: understand the need, propose a structure, iterate on feedback, deliver and follow up."
@@ -55,6 +60,43 @@
           "id": "fl-git",
           "fr": "Git et GitHub pour la gestion de versions sur l'ensemble des projets.",
           "en": "Git and GitHub for version control across projects."
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "role": {
+        "fr": "Projet personnel, assistant IA sur le statut d'indépendant (RAG)",
+        "en": "Personal Project, AI assistant on Belgian self-employment rules (RAG)"
+      },
+      "org": {
+        "fr": "Python, FastAPI, Azure AI Search",
+        "en": "Python, FastAPI, Azure AI Search"
+      },
+      "dates": {
+        "fr": "déc. 2026",
+        "en": "Dec 2026"
+      },
+      "bullets": [
+        {
+          "id": "rag-online",
+          "fr": "Assistant en ligne (independant.mynextgen.be) qui répond aux questions des indépendants belges à partir de pages web et de PDF officiels, en français, néerlandais et anglais, avec les sources citées.",
+          "en": "Public assistant (independant.mynextgen.be) answering Belgian self-employed people's questions from official web pages and PDFs, in French, Dutch and English, with cited sources."
+        },
+        {
+          "id": "rag-search",
+          "fr": "RAG écrit à la main (sans framework) : découpage selon la structure des documents (titres, tableaux), embeddings text-embedding-3-small, recherche hybride vecteurs et mots-clés dans Azure AI Search, réponse par gpt-4.1-mini limitée aux sources.",
+          "en": "RAG written by hand (no framework): structure-aware chunking (headings, tables), text-embedding-3-small embeddings, hybrid vector and keyword search in Azure AI Search, gpt-4.1-mini answers restricted to the sources."
+        },
+        {
+          "id": "rag-eval",
+          "fr": "Jeu d'évaluation de 48 questions écrit à la main : pertinence de la recherche, faits attendus, refus hors sujet, fidélité aux sources jugée par un LLM. Les faits corrects sont passés de 83 % à 100 % après l'ajout des PDF officiels.",
+          "en": "Hand-written evaluation set of 48 questions: retrieval hit rate, expected facts, correct refusals, faithfulness judged by an LLM. Correct facts went from 83% to 100% after adding the official PDFs."
+        },
+        {
+          "id": "rag-prod",
+          "fr": "Mise en production sur Azure Container Apps avec identité managée, limite de questions par visiteur, journal anonyme des questions et votes des utilisateurs pour repérer les réponses à améliorer.",
+          "en": "Deployed on Azure Container Apps with a managed identity, per-visitor question limit, anonymous question log and user votes to spot answers to improve."
         }
       ]
     },
@@ -69,8 +111,8 @@
         "en": "Python, FastAPI, Azure"
       },
       "dates": {
-        "fr": "2026",
-        "en": "2026"
+        "fr": "nov. 2026 – aujourd'hui",
+        "en": "Nov 2026 – Present"
       },
       "bullets": [
         {
@@ -95,8 +137,13 @@
         },
         {
           "id": "jr-azure",
-          "fr": "Déploiement sur Azure : Container Apps (job planifié et tableau de bord qui s'éteint au repos), Azure Files, connexion Microsoft Entra ID, CI/CD GitHub Actions avec OIDC, coût inférieur à 1 € par mois.",
-          "en": "Deployed on Azure: Container Apps (scheduled job and scale-to-zero dashboard), Azure Files, Microsoft Entra ID sign-in, CI/CD with GitHub Actions and OIDC, running cost under 1 € per month."
+          "fr": "Déploiement sur Azure : Container Apps (routine chaque matin et tableau de bord qui s'éteint au repos), Azure Files, connexion Microsoft Entra ID, CI/CD GitHub Actions avec OIDC, coût inférieur à 1 € par mois.",
+          "en": "Deployed on Azure: Container Apps (daily scheduled job and scale-to-zero dashboard), Azure Files, Microsoft Entra ID sign-in, CI/CD with GitHub Actions and OIDC, running cost under 1 € per month."
+        },
+        {
+          "id": "jr-security",
+          "fr": "Aucune clé dans le code : secrets dans Azure Key Vault et appels au LLM par identité managée (Microsoft Entra ID), infrastructure décrite en Bicep.",
+          "en": "No keys in the code: secrets in Azure Key Vault and LLM calls through a managed identity (Microsoft Entra ID), infrastructure described in Bicep."
         }
       ]
     },
@@ -182,12 +229,14 @@
       },
       "items": [
         "LLM APIs",
+        "RAG (hybrid search, evaluation)",
         "agents",
         "tool calling",
         "structured outputs (JSON)",
         "prompt design",
         "Model Context Protocol (MCP)",
-        "Azure AI Foundry"
+        "Azure AI Foundry",
+        "Azure AI Search"
       ]
     },
     {
@@ -252,6 +301,9 @@
       "items": [
         "Azure Container Apps",
         "Azure Files",
+        "Azure Key Vault",
+        "managed identities",
+        "Bicep",
         "Microsoft Entra ID",
         "Docker",
         "GitHub Actions",
@@ -273,8 +325,8 @@
     }
   ],
   "learning": {
-    "fr": "RAG (bases vectorielles), LangGraph, Databricks, PySpark · préparation de la certification Microsoft AI-103",
-    "en": "RAG (vector databases), LangGraph, Databricks, PySpark · preparing Microsoft AI-103 certification"
+    "fr": "LangGraph, sécurité des LLM (injection de prompt), Databricks, PySpark · préparation de la certification Microsoft AI-103",
+    "en": "LangGraph, LLM security (prompt injection), Databricks, PySpark · preparing Microsoft AI-103 certification"
   },
   "education": {
     "degree": {

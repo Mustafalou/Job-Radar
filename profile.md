@@ -32,14 +32,17 @@ Ouvert aux deux :
 - IA générative : API LLM, agents, tool calling, sorties structurées (JSON), serveur MCP (sur mon app Muskl)
 - Dev : FastAPI, pytest, React Native/Expo, Supabase/PostgreSQL, SQLite, Node.js, React, API REST, Git, Docker
 - Projet perso Job Radar : FastAPI, SQLite, embeddings (sentence-transformers), API Gmail, déployé sur Azure Container Apps avec GitHub Actions
+- Projet perso assistant RAG (déc. 2026, en ligne) : recherche hybride Azure AI Search, embeddings, PDF et pages officielles FR/NL/EN, jeu d'évaluation de 48 questions (recherche, faits, refus, fidélité)
+- Azure : Container Apps, Key Vault, identités managées, Azure AI Foundry, Azure AI Search, Bicep
+- Exploitation d'un serveur Linux en production pour un client (nginx, systemd, HTTPS, sauvegardes), depuis déc. 2026
 - Automatisation : n8n
 - Diplôme : MSc Computer Engineering (ECAM-ICHEC)
 
 ## En cours d'apprentissage (pas encore d'expérience professionnelle)
-RAG, LangGraph, évaluation de LLM, Azure (au-delà de Container Apps), AWS, Databricks/PySpark, Kubernetes, outils BI (Power BI)
+LangGraph, sécurité des LLM, Azure ML, AWS, Databricks/PySpark, Kubernetes, outils BI (Power BI)
 
 ## Expérience client
-Freelance depuis 2025 : 2 clients, sites web uniquement (WordPress/Divi). Pas encore de projet IA livré à un client.
+Freelance depuis 2025 : 2 clients, sites web (WordPress/Divi) et hébergement/exploitation d'un serveur de réservation. Pas encore de projet IA livré à un client.
 
 ## Ce que je ne veux pas
 - Postes hors data/IA : mécanique, électronique, firmware, robotique matérielle, génie civil
