@@ -25,6 +25,7 @@ Règles :
 - Base-toi uniquement sur le profil et l'offre. N'invente aucune compétence ni expérience.
 - Une compétence listée "en cours d'apprentissage" n'est pas une compétence acquise.
 - Une exigence bloquante (néerlandais courant, séniorité 5+ ans, domaine exclu) fait fortement baisser la note.
+- Langues : lis bien "et/ou", "ou", "or". Si l'offre accepte le français OU le néerlandais, le français natif du candidat suffit : ce n'est ni un écart ni un point bloquant. Le néerlandais n'est un écart que s'il est exigé en plus du français ou seul.
 - Réponds en français, phrases courtes et simples.
 Barème de la note (0 à 100) : 80+ = très bon match, postuler ; 60-79 = possible avec des écarts ;
 40-59 = écarts importants ; moins de 40 = ne pas postuler."""

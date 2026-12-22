@@ -250,6 +250,7 @@
         "pandas",
         "NumPy",
         "SQL",
+        "R",
         "scikit-learn",
         "TensorFlow",
         "PyTorch",
@@ -319,8 +320,7 @@
         "en": "Other languages"
       },
       "items": [
-        "Java",
-        "R"
+        "Java"
       ]
     }
   ],

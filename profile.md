@@ -24,7 +24,7 @@ Ouvert aux deux :
 - Anglais : courant (professionnel)
 - Espagnol : conversationnel, en progression
 - Turc : natif
-- Néerlandais : basique (un poste qui exige un NL courant est un point faible)
+- Néerlandais : basique (point faible seulement si le NL courant est exigé ; si l'offre demande "français ou néerlandais", le français suffit)
 
 ## Compétences réelles
 - Python, pandas, NumPy, SQL, scikit-learn, TensorFlow, PyTorch
@@ -35,6 +35,7 @@ Ouvert aux deux :
 - Projet perso assistant RAG (déc. 2026, en ligne) : recherche hybride Azure AI Search, embeddings, PDF et pages officielles FR/NL/EN, jeu d'évaluation de 48 questions (recherche, faits, refus, fidélité)
 - Azure : Container Apps, Key Vault, identités managées, Azure AI Foundry, Azure AI Search, Bicep
 - Exploitation d'un serveur Linux en production pour un client (nginx, systemd, HTTPS, sauvegardes), depuis déc. 2026
+- R : niveau de base (analyse de données, ML)
 - Automatisation : n8n
 - Diplôme : MSc Computer Engineering (ECAM-ICHEC)
 
